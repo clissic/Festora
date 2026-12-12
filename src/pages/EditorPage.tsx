@@ -3,9 +3,9 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { InvitationView } from '../components/InvitationView';
 import { emptyPlace, sectionLabel, type BirthdayKind, type CoverMode, type EventType, type SectionId, type SiteContent } from '../lib/content';
 import { api, uploadWithProgress } from '../lib/http';
-import { formatPrice } from '../lib/money';
 import { PALETTES, type PaletteId } from '../lib/palettes';
 import { useSession } from '../lib/session';
+import { ThemeSwitch } from '../lib/theme';
 import { TEMPLATES, templateMatchesEvent } from '../lib/templates';
 
 type EditorEvent = {
@@ -117,8 +117,6 @@ export function EditorPage() {
   }
 
   const templates = TEMPLATES.filter((template) => templateMatchesEvent(template, event.type, event.birthdayKind));
-  const price = formatPrice(event.priceCents, event.currency);
-
   return (
     <div className="editor-shell">
       <div className="editor-bar">
@@ -128,6 +126,7 @@ export function EditorPage() {
           <button type="button" className={`chip ${pane === 'preview' ? 'active' : ''}`} onClick={() => setPane('preview')}>Vista previa</button>
         </div>
         <p className="save-state">{status}</p>
+        <ThemeSwitch />
       </div>
       <div className="editor-layout">
         <form className={`editor-form ${pane === 'preview' ? 'd-none d-lg-block' : ''}`} onSubmit={(submit) => submit.preventDefault()}>
@@ -190,7 +189,7 @@ export function EditorPage() {
           {slugNote ? <p className="save-state">{slugNote}</p> : null}
           <SectionFields event={event} onFocus={setFocus} patchContent={patchContent} eventId={eventId} />
           {error ? <p className="banner">{error}</p> : null}
-          {!event.paid ? <button className="btn btn-primary" type="button" onClick={() => void pay()}>Pagar {price} para publicar</button> : null}
+          {!event.paid ? <button className="btn btn-primary" type="button" onClick={() => void pay()}>Dejarla lista para compartir</button> : null}
           {event.paid ? <button className="btn btn-primary" type="button" onClick={() => void publish()}>{event.publication === 'live' ? 'Actualizar la invitación pública' : 'Publicar y compartir'}</button> : null}
           {event.slug ? <p><Link to={`/${event.slug}`}>Ver la invitación publicada</Link></p> : null}
         </form>

@@ -9,7 +9,7 @@ type OrderView = { id: string; status: string; amountCents: number; currency: st
 export function PayPage() {
   const { orderId = '' } = useParams();
   const [order, setOrder] = useState<OrderView | null>(null);
-  const [note, setNote] = useState('Los cobros reales están deshabilitados. Esta pantalla simula al proveedor y no pide datos de tarjeta.');
+  const [note, setNote] = useState('Esta pantalla es una prueba y no pide datos de tarjeta.');
 
   useEffect(() => {
     void api<{ order: OrderView }>(`/api/orders/${orderId}`).then((data) => setOrder(data.order)).catch(() => setNote('No encontramos esta orden.'));
@@ -18,17 +18,17 @@ export function PayPage() {
   async function confirm(path: string) {
     const data = await api<{ status: string }>(path, { method: 'POST', body: '{}' });
     setOrder((current) => (current ? { ...current, status: data.status, paid: data.status === 'paid' } : current));
-    setNote(data.status === 'paid' ? 'El pago quedó acreditado. La publicación la hacés vos, cuando quieras.' : 'El pago no se acreditó. El borrador sigue intacto.');
+    setNote(data.status === 'paid' ? 'La invitación quedó lista. La compartís vos, cuando quieras.' : 'No se pudo completar. El borrador sigue intacto.');
   }
 
   return (
     <Layout>
       <div className="page" style={{ maxWidth: 560 }}>
-        <h1>Pago</h1>
+        <h1>Lista para el día</h1>
         <p>{note}</p>
         {order ? (
           <article className="price-card">
-            <p>Importe calculado en el servidor: {formatPrice(order.amountCents, order.currency)}</p>
+            <p>Esta celebración: {formatPrice(order.amountCents, order.currency)}</p>
             <p>Dirección: /{order.slug}</p>
             {order.expiresOn ? <p>La invitación seguiría en línea hasta el final del {order.expiresOn}.</p> : null}
             <p>Estado: {order.status}</p>

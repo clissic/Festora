@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { detailedArt } from './invitationArt';
 import type { TemplateId } from '../lib/templates';
 
 function stroke(d: string, width = 1.4) {
@@ -204,7 +205,9 @@ const arts: Record<TemplateId, () => ReactNode> = {
   ),
 };
 
-export function CoverArt({ templateId }: { templateId: TemplateId }) {
+export function CoverArt({ templateId, variant = 'frame' }: { templateId: TemplateId; variant?: 'frame' | 'rule' }) {
+  const rich = detailedArt(templateId, variant);
+  if (rich) return rich;
   const draw = arts[templateId];
   return (
     <svg className="ornament" viewBox="0 0 160 90" aria-hidden="true">

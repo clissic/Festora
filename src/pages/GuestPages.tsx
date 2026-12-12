@@ -41,11 +41,41 @@ function asSite(content: PublicContent): SiteContent {
   };
 }
 
+function usePassQr(passToken: string | null) {
+  const [passQr, setPassQr] = useState('');
+
+  useEffect(() => {
+    if (!passToken) {
+      setPassQr('');
+      return;
+    }
+    const url = `${window.location.origin}/validar?token=${passToken}`;
+    void api<{ dataUrl: string }>(`/api/qr?url=${encodeURIComponent(url)}`)
+      .then((data) => setPassQr(data.dataUrl))
+      .catch(() => setPassQr(''));
+  }, [passToken]);
+
+  return passQr;
+}
+
+function PassCard({ src }: { src: string }) {
+  if (!src) return null;
+  return (
+    <section className="card">
+      <h2>Tu pase</h2>
+      <p>Mostralo en la puerta. Si se escanea de nuevo, queda señalado y no suma otra vez.</p>
+      <img src={src} alt="Código del pase" width={220} />
+    </section>
+  );
+}
+
 export function PublicEventPage() {
   const { slug = '' } = useParams();
   const [data, setData] = useState<PublicEvent | null>(null);
   const [closed, setClosed] = useState('');
   const [missing, setMissing] = useState(false);
+  const [passToken, setPassToken] = useState<string | null>(null);
+  const passQr = usePassQr(passToken);
 
   useEffect(() => {
     void api<PublicEvent & { ok: boolean }>(`/api/site/${slug}`)
@@ -75,10 +105,12 @@ export function PublicEventPage() {
             mediaBase={`/api/public-media/${data.slug}`}
             accessMode={data.accessMode}
             onRsvp={async (draft) => {
-              await api(`/api/site/${data.slug}/rsvp`, { method: 'POST', body: JSON.stringify(draft) });
+              const result = await api<{ passToken: string | null }>(`/api/site/${data.slug}/rsvp`, { method: 'POST', body: JSON.stringify(draft) });
+              setPassToken(result.passToken);
             }}
           />
         ) : null}
+        <PassCard src={passQr} />
       </div>
     </Layout>
   );
@@ -96,7 +128,7 @@ export function InvitePage() {
   const { token = '' } = useParams();
   const [view, setView] = useState<InviteView | null>(null);
   const [missing, setMissing] = useState(false);
-  const [passQr, setPassQr] = useState('');
+  const passQr = usePassQr(view?.passToken ?? null);
 
   async function reload() {
     const data = await api<InviteView>(`/api/invitations/${token}`);
@@ -107,17 +139,6 @@ export function InvitePage() {
   useEffect(() => {
     void reload().catch(() => setMissing(true));
   }, [token]);
-
-  useEffect(() => {
-    if (!view?.passToken) {
-      setPassQr('');
-      return;
-    }
-    const url = `${window.location.origin}/validar?token=${view.passToken}`;
-    void api<{ dataUrl: string }>(`/api/qr?url=${encodeURIComponent(url)}`)
-      .then((data) => setPassQr(data.dataUrl))
-      .catch(() => setPassQr(''));
-  }, [view?.passToken]);
 
   async function send(path: string, body: unknown) {
     await api(path, { method: 'POST', body: JSON.stringify(body) });
@@ -144,13 +165,7 @@ export function InvitePage() {
                 await reload();
               }}
             />
-            {passQr ? (
-              <section className="card">
-                <h2>Tu pase</h2>
-                <p>Mostralo en la puerta. Si se escanea de nuevo, queda señalado y no suma otra vez.</p>
-                <img src={passQr} alt="Código del pase" width={220} />
-              </section>
-            ) : null}
+            <PassCard src={passQr} />
             {view.event.content.songs ? (
               <form className="card" onSubmit={(submit) => { submit.preventDefault(); const data = new FormData(submit.currentTarget); void send(`/api/invitations/${token}/songs`, { title: data.get('title'), artist: data.get('artist'), comment: '', link: '' }); }}>
                 <h2>Sugerir una canción</h2>

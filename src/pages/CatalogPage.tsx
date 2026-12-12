@@ -38,14 +38,15 @@ export function CatalogPage() {
         <div className="filters">
           {filters.map((item) => (
             <button key={item.id} className={`chip ${filter === item.id ? 'active' : ''}`} type="button" onClick={() => setFilter(item.id)}>
-              {item.label}
+              <span>{item.label}</span>
             </button>
           ))}
         </div>
-        <div className="palette-row" aria-label="Paletas">
+        <div className="palette-grid" aria-label="Paletas">
           {PALETTES.map((item) => (
             <button key={item.id} className={`chip ${palette === item.id ? 'active' : ''}`} type="button" onClick={() => setPalette(item.id)} title={item.name}>
-              <span className="swatch" style={{ background: item.accent }} /> {item.name}
+              <span className="swatch" style={{ background: item.accent }} />
+              <span className="chip-name">{item.name}</span>
             </button>
           ))}
         </div>

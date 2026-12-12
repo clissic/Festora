@@ -29,7 +29,7 @@ export function PanelPage() {
             {events.map((event) => (
               <article key={event.id} className="card">
                 <h2>{event.title}</h2>
-                <p>{event.paid ? 'Pago acreditado' : 'Borrador sin pagar'} · {event.status}</p>
+                <p>{event.paid ? 'Lista para compartir' : 'En preparación'} · {event.status}</p>
                 {event.slug ? <p>/{event.slug}</p> : null}
                 <Link to={`/panel/${event.id}`}>Operar</Link>
                 <Link to={`/editor/${event.id}`}> Editar</Link>

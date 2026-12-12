@@ -25,7 +25,7 @@ export function ContactPage() {
     <Layout>
       <div className="page" style={{ maxWidth: 640 }}>
         <h1>Pedir un diseño a medida</h1>
-        <p>Es un trabajo aparte del catálogo. Te respondemos con un presupuesto, sin cargo por la consulta.</p>
+        <p>Contanos cómo imaginás la fiesta. Si el catálogo no alcanza, armamos ese diseño con vos.</p>
         {done ? <p className="banner">Recibimos el pedido. Te escribimos a {email}.</p> : (
           <form onSubmit={(event) => void submit(event)}>
             <label>Nombre<input value={name} onChange={(event) => setName(event.target.value)} required /></label>

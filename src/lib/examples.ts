@@ -18,6 +18,15 @@ function weddingContent(): SiteContent {
     { ...emptyPlace(), id: 'fiesta', name: 'Salón Los Cedros', date: '2026-11-14', time: '19:30', address: 'Camino de los Cedros 450, Canelones', mapsUrl: 'https://maps.example/cedros', notes: 'Hay estacionamiento.' },
   ];
   content.dress = { enabled: true, label: 'Formal', notes: 'El blanco queda para quien se casa.' };
+  content.schedule = {
+    enabled: true,
+    items: [
+      { id: 'civil-hora', time: '11:00', title: 'Ceremonia', detail: 'Registro civil' },
+      { id: 'recepcion', time: '19:30', title: 'Recepción', detail: 'Salón Los Cedros' },
+      { id: 'cena', time: '21:00', title: 'Cena', detail: '' },
+      { id: 'baile', time: '23:00', title: 'Baile', detail: '' },
+    ],
+  };
   content.gifts = {
     enabled: true,
     intro: 'Si querés hacernos un regalo, podés colaborar con el viaje.',
@@ -36,6 +45,14 @@ function birthdayContent(kind: BirthdayKind, name: string, initials: string, age
   content.welcome.body = theme ? `Vamos a celebrar con temática ${theme}.` : 'Los esperamos para festejar.';
   content.story = { enabled: true, title: 'Presentación', body: `${name} quiere celebrar con la gente que quiere.` };
   content.places.items = [{ ...emptyPlace(), id: 'salon', name: 'Club del Parque', date: '2026-08-22', time: '16:00', address: 'Avenida Ejemplo 88, Montevideo', mapsUrl: 'https://maps.example/parque', notes: '' }];
+  content.schedule = {
+    enabled: true,
+    items: [
+      { id: 'llegada', time: '16:00', title: 'Llegada', detail: 'Club del Parque' },
+      { id: 'juegos', time: '17:00', title: 'Juegos', detail: '' },
+      { id: 'torta', time: '18:30', title: 'Torta', detail: '' },
+    ],
+  };
   content.closing.body = 'Los esperamos con ganas.';
   content.rsvp.askChildren = kind === 'infantil';
   return content;

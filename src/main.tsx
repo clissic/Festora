@@ -6,13 +6,16 @@ import './styles/global.css';
 import './styles/invitation.css';
 import { App } from './App';
 import { SessionProvider } from './lib/session';
+import { ThemeProvider } from './lib/theme';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <SessionProvider>
-        <App />
-      </SessionProvider>
+      <ThemeProvider>
+        <SessionProvider>
+          <App />
+        </SessionProvider>
+      </ThemeProvider>
     </BrowserRouter>
   </StrictMode>,
 );

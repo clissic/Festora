@@ -9,6 +9,7 @@ import { getPalette } from '../lib/palettes';
 import { galleryArrangement, placeArrangement, planSections, visiblePlaces } from '../lib/sections';
 import { getTemplate, type Template } from '../lib/templates';
 import { CopyButton } from './CopyButton';
+import { ConstellationDigits } from './invitationArt';
 import { CoverArt } from './ornaments';
 import { RsvpForm, type RsvpDraft } from './RsvpForm';
 
@@ -90,14 +91,14 @@ export function InvitationView(props: Props) {
               </section>
               {plan.separators[index] ? (
                 <div className="between" data-motif={plan.separators[index].motifFrom}>
-                  <CoverArt templateId={template.id} />
+                  <CoverArt templateId={template.id} variant="rule" />
                 </div>
               ) : null}
             </Fragment>
           ))}
           {plan.flourish ? (
             <div className="flourish">
-              <CoverArt templateId={template.id} />
+              <CoverArt templateId={template.id} variant="rule" />
             </div>
           ) : null}
         </div>
@@ -127,7 +128,7 @@ function Cover({
   return (
     <header className={`cover ${mode === 'initials' ? 'initials' : 'names'} ${longNames ? 'long' : 'short'}`}>
       <div className="cover-art">
-        <CoverArt templateId={template.id} />
+        <CoverArt templateId={template.id} variant="frame" />
       </div>
       {mode === 'initials' ? (
         <p className="cover-initials">
@@ -164,14 +165,21 @@ function NumberBand({ template, content, eventType }: { template: Template; cont
   if (!number) {
     return (
       <div className="number-zone motif-only">
-        <CoverArt templateId={template.id} />
+        <CoverArt templateId={template.id} variant="rule" />
       </div>
     );
   }
   return (
     <div className="number-zone">
       <p className="number-mark" data-style={template.number} data-digits={number.digitsClass}>
-        {number.digits}
+        {template.number === 'constellation' ? (
+          <>
+            <span className="visually-hidden">{number.digits}</span>
+            <ConstellationDigits digits={number.digits} />
+          </>
+        ) : (
+          number.digits
+        )}
       </p>
     </div>
   );
@@ -335,6 +343,7 @@ function DateBlock({ content, template, eventType }: { content: SiteContent; tem
           <a href={links.google} target="_blank" rel="noreferrer">
             Agregar al calendario
           </a>
+          <span aria-hidden="true">·</span>
           <a href={`data:text/calendar;charset=utf-8,${encodeURIComponent(links.ics)}`} download="evento.ics">
             Descargar .ics
           </a>
@@ -364,12 +373,12 @@ function Places({ templateId, content }: { templateId: string; content: SiteCont
             ) : null}
             {templateId === 'toscana' && places.length === 1 ? (
               <div className={place.mapsUrl ? 'under-map' : 'place-foot'}>
-                <CoverArt templateId="toscana" />
+                <CoverArt templateId="toscana" variant="rule" />
               </div>
             ) : null}
             {templateId === 'toscana' && places.length === 2 && index === 0 ? (
               <div className="between-places">
-                <CoverArt templateId="toscana" />
+                <CoverArt templateId="toscana" variant="rule" />
               </div>
             ) : null}
           </article>
