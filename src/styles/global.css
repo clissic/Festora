@@ -148,8 +148,13 @@ img { max-width: 100%; }
   }
   .topbar .nav-link { display: block; text-align: center; }
 }
-.brand { font-size: 1.65rem; text-decoration: none; color: #8e3426; }
+.brand { font-size: 1.65rem; text-decoration: none; color: #8e3426; line-height: 0; }
 .brand:hover { color: #6e2419; }
+.brand-logo { display: none; height: 2.7rem; width: auto; }
+.brand-logo-light { display: block; }
+html[data-bs-theme="dark"] .brand-logo-light { display: none; }
+html[data-bs-theme="dark"] .brand-logo-dark { display: block; }
+.brand:hover .brand-logo { opacity: 0.84; }
 .brand-word { color: #8e3426; }
 html[data-bs-theme="dark"] .brand,
 html[data-bs-theme="dark"] .brand-word { color: #f0b09c; }
@@ -634,12 +639,42 @@ html[data-bs-theme="dark"] .theme-switch .form-check-input:checked {
 .footer { padding: 0 0 2.5rem; color: var(--muted); }
 .footer-lines { margin: 0; display: grid; gap: 0.2rem; }
 .footer .container-xl {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  padding-top: 1.4rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.2rem 1.5rem;
+  padding-top: 1.6rem;
   border-top: 1px solid var(--line);
+}
+.footer-mark { display: flex; justify-content: center; }
+.footer-logo { display: none; height: 7.25rem; width: auto; }
+.footer-logo-light { display: block; }
+html[data-bs-theme="dark"] .footer-logo-light { display: none; }
+html[data-bs-theme="dark"] .footer-logo-dark { display: block; }
+.footer-social {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-social li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  color: var(--ink);
+}
+.social-mark { width: 1.35rem; height: 1.35rem; display: block; }
+@media (max-width: 699px) {
+  .footer .container-xl {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .footer-social { justify-content: center; }
 }
 
 .editor-shell { min-height: 100vh; display: flex; flex-direction: column; }
